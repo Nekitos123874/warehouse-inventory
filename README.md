@@ -1,92 +1,17 @@
-\# Warehouse Inventory — Учёт складских товаров
+# Учёт складских товаров (Warehouse Inventory)
 
+## Описание системы
+Микросервисное приложение для учёта товаров на складе. Состоит из API Gateway и трёх независимых сервисов, написанных на чистой Java (без использования тяжелых фреймворков вроде Spring). Взаимодействие происходит по HTTP.
 
+## Архитектура
+*   **Gateway (порт 8090)** — единая точка входа для клиента, маршрутизирует запросы.
+*   **Inventory Service (порт 8082)** — управляет остатками, вызывает другие сервисы.
+*   **Product Service (порт 8081)** — справочник товаров.
+*   **Audit Service (порт 8083)** — журнал событий (логирование операций).
+*   **PostgreSQL (порт 5432)** — база данных (запускается в Docker).
 
-Учебный проект для отработки Git workflow. Реализуется поэтапно:
-
-Git → Linux → Docker → Docker Compose → Архитектура → Финальный проект.
-
-
-
-\## Описание
-
-Сервис для учёта товаров на складе: приход, расход, остатки, категории.
-
-
-
-\## Функциональность (план)
-
-\- Учёт товаров и их категорий
-
-\- Операции прихода и расхода
-
-\- Отчёты по остаткам
-
-\- Отчёты по движению товаров
-
-
-
-
-
-\## Часть 2. Docker-лабораторная (warehouse-simple)
-
-
-
-REST API на Java 17 для учёта складских товаров, упакованное в Docker.
-
-
-
-\### Endpoint'ы
-
-\- `GET /products` — список товаров
-
-\- `GET /health` — проверка работоспособности
-
-
-
-\### Запуск
-
-```powershell
-
-cd warehouse-simple
-
-javac App.java
-
-java App
-
-```
-
-
-
-\### Docker
-
-```powershell
-
-docker build -t warehouse-api:latest .
-
-docker run -d -p 8080:8080 --name warehouse-container warehouse-api:latest
-
-```
-
-
-
-\### Проверка
-
-```powershell
-
-curl.exe http://localhost:8080/products
-
-docker ps
-
-docker logs warehouse-container
-
-```
-
-
-
-\### Скриншоты
-
-!\[API локально](warehouse-simple/screenshots/api-local.png)
-
-!\[docker ps](warehouse-simple/screenshots/docker-ps.png)
-
+## Запуск проекта
+1. Убедитесь, что запущен Docker Desktop.
+2. В корневой папке выполните команду:
+   ```cmd
+   docker compose up -d --build
