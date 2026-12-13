@@ -16,3 +16,7 @@ Thumbs.db
 
 # Logs
 *.log
+
+# Игнорируем базу данных PostgreSQL
+warehouse-simple/pgdata/
+data.json

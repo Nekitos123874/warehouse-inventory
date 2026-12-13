@@ -24,3 +24,69 @@ Git → Linux → Docker → Docker Compose → Архитектура → Фи�
 
 \- Отчёты по движению товаров
 
+
+
+
+
+\## Часть 2. Docker-лабораторная (warehouse-simple)
+
+
+
+REST API на Java 17 для учёта складских товаров, упакованное в Docker.
+
+
+
+\### Endpoint'ы
+
+\- `GET /products` — список товаров
+
+\- `GET /health` — проверка работоспособности
+
+
+
+\### Запуск
+
+```powershell
+
+cd warehouse-simple
+
+javac App.java
+
+java App
+
+```
+
+
+
+\### Docker
+
+```powershell
+
+docker build -t warehouse-api:latest .
+
+docker run -d -p 8080:8080 --name warehouse-container warehouse-api:latest
+
+```
+
+
+
+\### Проверка
+
+```powershell
+
+curl.exe http://localhost:8080/products
+
+docker ps
+
+docker logs warehouse-container
+
+```
+
+
+
+\### Скриншоты
+
+!\[API локально](warehouse-simple/screenshots/api-local.png)
+
+!\[docker ps](warehouse-simple/screenshots/docker-ps.png)
+
